@@ -46,6 +46,17 @@ npm run express:form # π.χ. το παράδειγμα της φόρμας, ά�
 
 Οι εντολές του `src/09_Nodejs` περιγράφονται στο `src/09_Nodejs/README.md`.
 
+### Εκτέλεση χωρίς `npm run`
+Το `npm run` είναι απλά συντόμευση. Μετά το `npm install` στη ρίζα, κάθε παράδειγμα τρέχει κατευθείαν με `node`:
+```
+cd src/09_Nodejs
+node serverHello.js
+
+cd src/10_Express/express_form
+node app.js
+```
+Λειτουργεί και από το VS Code, ανοίγοντας το αρχείο και πατώντας Run (▶) ή F5, χωρίς terminal.
+
 ### Postgres
 Το `express_postgres` χρειάζεται βάση PostgreSQL: δημιούργησε τον πίνακα με το `src/10_Express/express_postgres/persons.sql`, αντίγραψε το `.env.example` σε `.env` και συμπλήρωσε τα στοιχεία σύνδεσης. Δεν τρέχει στο StackBlitz χωρίς εξωτερική βάση.
 
@@ -60,5 +71,5 @@ npm run dev                 # http://localhost:4000
 ```
 
 ## StackBlitz
-- Node.js / Express: https://stackblitz.com/github/uthcst/WebProgramming  (ανοίγει όλο το repo· στο terminal του StackBlitz τρέχεις `npm start` και μετά `npm run <όνομα>`)
+- Node.js / Express: https://stackblitz.com/github/uthcst/WebProgramming?file=README.md  (ανοίγει όλο το repo· στο terminal του StackBlitz τρέχεις `npm start` και μετά `npm run <όνομα>`)
 - React: https://stackblitz.com/github/uthcst/WebProgramming/tree/main/src/11_React/react_basic και https://stackblitz.com/github/uthcst/WebProgramming/tree/main/src/11_React/react_router

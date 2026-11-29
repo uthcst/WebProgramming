@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Sockets</title>
+    <script>
+        let ws;
+        function openWebSocket() {
+            ws = new WebSocket('ws://localhost:4001');
+            ws.onopen = function open() {
+                document.getElementById("output").textContent = "Connection is opened...";
+            };
+            ws.onmessage = function (evt) {
+                const received_msg = evt.data;
+                document.getElementById("output").textContent = received_msg;
+            };
+            ws.onclose = function () {
+                document.getElementById("output").textContent = "Connection is closed...";
+            };
+        }
+        function closeWebSocket() {
+            ws.close();
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Web Sockets</h1>
+    <button onclick="openWebSocket()">Open</button>
+    <button onclick="closeWebSocket()">Close</button>
+    <div id="output"></div>
+</body>
+
+</html>

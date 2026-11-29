@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Χειρισμός λαθών</title>
+    <script>
+        function checkPrecision() {
+            const num = 1;
+            const aPrecision = document.getElementById("precision").value;
+            try {
+                // A number cannot have more than 100 significant digits
+                num.toPrecision(aPrecision);   
+                document.getElementById("output").textContent = "Ok";
+            }
+            catch (err) {
+                document.getElementById("output").textContent = err.name + ": " + err.message;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Χειρισμός λαθών</h2>
+    <p>Εισάγετε το πλήθος των σημαντικών ψηφίων (1 έως 100):</p>
+    <input id="precision" type="text">
+    <button type="button" onclick="checkPrecision()">Έλεγχος ψηφίων</button>
+    <div id="output"></div>
+</body>
+
+</html>

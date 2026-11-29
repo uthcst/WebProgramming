@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Τελεστές</title>
+    <script>
+        // typeof
+        let v;
+        console.log("typeof undefined variable:", typeof v);
+        v = "UTH";
+        console.log("typeof string:", typeof v);
+        v = 45;
+        console.log("typeof number:", typeof v);
+        console.log("typeof null:", typeof null, "(γνωστή ιδιαιτερότητα της γλώσσας)");
+        console.log("typeof array:", typeof [], "- Array.isArray:", Array.isArray([]));
+
+        // == (με μετατροπή τύπου)
+        console.log("== comparisons");
+        console.log("'' == '0'", '' == '0');
+        console.log("'' == 0", '' == 0);
+        console.log("0 == '0'", 0 == '0');
+        console.log("NaN == NaN", NaN == NaN);
+        console.log("[''] == ''", [''] == '');
+        console.log("false == undefined", false == undefined);
+        console.log("false == null", false == null);
+        console.log("null == undefined", null == undefined);
+
+        // === (χωρίς μετατροπή τύπου)
+        console.log("=== comparisons");
+        console.log("'' === '0'", '' === '0');
+        console.log("'' === 0", '' === 0);
+        console.log("0 === '0'", 0 === '0');
+        console.log("NaN === NaN", NaN === NaN, "- Number.isNaN(NaN):", Number.isNaN(NaN));
+        console.log("[''] === ''", [''] === '');
+        console.log("false === undefined", false === undefined);
+        console.log("false === null", false === null);
+        console.log("null === undefined", null === undefined);
+
+        // Τελεστές πράξεων
+        console.log("2 ** 8 =", 2 ** 8, " 7 % 3 =", 7 % 3, " 7 / 2 =", 7 / 2);
+        let n = 5;
+        n += 3; n **= 2;
+        console.log("n =", n);
+        console.log("'1' + 2 =", '1' + 2, " 1 + 2 =", 1 + 2);
+
+        // Τριαδικός τελεστής
+        console.log(n > 50 ? "μεγάλο" : "μικρό");
+    </script>
+</head>
+
+<body>
+    <h1>Τελεστές</h1>
+    <div>Ελέγξτε τα μηνύματα στην κονσόλα</div>
+</body>
+
+</html>

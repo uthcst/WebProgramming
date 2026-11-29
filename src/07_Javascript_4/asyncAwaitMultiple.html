@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Παράδειγμα Async / Await</title>
+    <script>
+        function doSomethingAsynchronous(aDelay) {
+            return new Promise((resolve, reject) => {
+                if (aDelay < 0) return reject(new Error("Invalid Delay"));
+                setTimeout(function () {
+                    resolve(`Promise Resolved in ${aDelay} ms`);
+                }, aDelay);
+            });
+        }
+        function show(aMessage) {
+            document.getElementById("output").innerHTML = aMessage;
+        }
+        //Definition of an async function
+        async function asyncAwaitFunction() {
+            show("Executing Promises one after the other");
+            try {
+                //each await waits for the previous promise (total 1000+2000+1500 ms)
+                let result = await doSomethingAsynchronous(1000);
+                show(result);
+                result = await doSomethingAsynchronous(2000);
+                show(result);
+                result = await doSomethingAsynchronous(1500);
+                show(result);
+                //a rejected promise is handled with try / catch
+                await doSomethingAsynchronous(-1);
+            } catch (err) {
+                show("Error: " + err.message);
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Παράδειγμα Async / Await</h1>
+    <button onclick="asyncAwaitFunction()">Async / Await</button>
+    <h3 id="output"></h3>
+</body>
+
+</html>

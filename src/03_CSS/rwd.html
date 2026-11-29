@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <title>Responsive Web Design</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .container {
+            display: flex;
+            gap: 10px;
+        }
+        article {
+            flex: 1;
+            margin: 0 20px;
+            padding: 10px;
+            border: 1px solid black;
+            background-color: lightgray;
+        }
+        /* Οθόνες έως 500px: τα άρθρα εμφανίζονται το ένα κάτω από το άλλο */
+        @media (max-width: 500px) {
+            .container {
+                flex-direction: column;
+            }
+            article {
+                margin: 0 2px;
+                background-color: lightblue;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Responsive Web Design</h1>
+    <p>Αλλάξτε το πλάτος του παραθύρου (ή χρησιμοποιήστε Ctrl+Shift+M στα Developer Tools).</p>
+    <div class="container">
+        <article>Άρθρο 1</article>
+        <article>Άρθρο 2</article>
+        <article>Άρθρο 3</article>
+    </div>
+</body>
+
+</html>

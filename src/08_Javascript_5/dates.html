@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dates</title>
+    <script>
+        //creating dates (months are numbered 0-11)
+        const d1 = new Date(2024, 0, 15, 10, 30); // 15 January 2024, 10:30
+        const d2 = new Date("2024-03-01T12:00:00");
+        const d3 = new Date(0);                   // 1 January 1970 00:00 UTC
+
+        console.log(d1.getFullYear(), d1.getMonth(), d1.getDate()); // 2024 0 15
+        console.log(d1.getDay());   // 1 (0 = Sunday, so 1 = Monday)
+        console.log(d1.getHours(), d1.getMinutes()); // 10 30
+        console.log(d1.toDateString());   // Mon Jan 15 2024
+        console.log(d3.toUTCString());    // Thu, 01 Jan 1970 00:00:00 GMT
+
+        //dates are stored as milliseconds since 1/1/1970 (UTC)
+        console.log(d3.getTime());        // 0
+        console.log(Date.parse("1970-01-02T00:00:00Z")); // 86400000
+
+        //difference of two dates in days
+        const days = (d2 - d1) / (1000 * 60 * 60 * 24);
+        console.log(Math.round(days));    // 46
+    </script>
+</head>
+
+<body>
+    <h1>Dates</h1>
+    <div>Ελέγξτε τα μηνύματα στην κονσόλα</div>
+</body>
+
+</html>

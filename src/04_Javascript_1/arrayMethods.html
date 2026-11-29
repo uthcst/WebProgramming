@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Μέθοδοι πινάκων</title>
+    <script>
+        const a = [3, 1, 2];
+        console.log("push returns new length:", a.push(4), a);
+        console.log("pop returns removed item:", a.pop(), a);
+        console.log("unshift returns new length:", a.unshift(0), a);
+        console.log("shift returns removed item:", a.shift(), a);
+        console.log("reverse (in place):", a.reverse());
+        console.log("join:", a.join(" - "));
+        console.log("concat (new array):", a.concat([9, 8]), "original:", a);
+
+        // sort ταξινομεί ως συμβολοσειρές
+        const nums = [10, 9, 1, 100];
+        console.log("sort default:", [...nums].sort());
+        console.log("sort numeric:", [...nums].sort((x, y) => x - y));
+    </script>
+</head>
+
+<body>
+    <h1>Μέθοδοι πινάκων</h1>
+    <div>Ελέγξτε τα μηνύματα στην κονσόλα</div>
+</body>
+
+</html>

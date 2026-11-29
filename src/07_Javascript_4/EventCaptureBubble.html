@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capture - Bubble γεγονότων</title>
+<style>
+    body{
+        height: 400px;
+    }
+    table {
+        border: 20px solid lightgrey;
+    }
+    td{
+        padding: 10px;
+    }
+
+</style>
+    <script type="module">
+        const onBodyClick = function () {
+            console.log("body clicked");
+        }
+        const onTableCaptureClick = function (event) {
+            console.log("table clicked capture");
+            //uncomment to stop the event from reaching the inner elements
+            //event.stopPropagation();
+        }
+        const onTableBubbleClick = function () {
+            console.log("table clicked bubble");
+        }
+        const onRowClick = function () {
+            console.log("row clicked");
+        }
+        const onCellClick = function () {
+            console.log("cell clicked");
+        }
+
+        const aTable = document.querySelector("table");
+        const aRow = document.querySelector("tr");
+        const aCell = document.querySelector("td");
+        //capture phase - from parent to child
+        aTable.addEventListener('click', onTableCaptureClick, true);
+        //bubbling phase - from child to parent
+        document.body.addEventListener('click', onBodyClick, false);
+        aTable.addEventListener('click', onTableBubbleClick, false);
+        aRow.addEventListener('click', onRowClick, false);
+        aCell.addEventListener('click', onCellClick, false);
+    </script>
+</head>
+
+<body>
+    <h1>Capture - Bubble γεγονότων</h1>
+    <table>
+        <tr>
+            <td>xyz</td>
+        </tr>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Data: Διαγραφή με 3 κλικ</title>
+    <style>
+        div{
+            width:100px;
+            display: inline-block;
+            border:1px solid black;
+            background-color: lightgray;
+            font-size: 3rem;
+            text-align: center;
+            margin:10px;
+        }
+    </style>
+    <script>
+        function handleClick(event) {
+            const anElement = event.currentTarget; 
+            const clickCount = parseInt(anElement.dataset.clickCount, 10) + 1;
+            console.log(`Element ${anElement.textContent} clicks ${clickCount}`);
+            if (clickCount >= 3){
+                anElement.remove();
+            }else{
+                anElement.dataset.clickCount = clickCount;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h1>DOM Data: Διαγραφή με 3 κλικ</h1>
+    <div data-click-count="0" onclick="handleClick(event)">1</div>
+    <div data-click-count="0" onclick="handleClick(event)">2</div>
+    <div data-click-count="0" onclick="handleClick(event)">3</div>
+</body>
+
+</html>

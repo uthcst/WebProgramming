@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modules</title>
+    <script type="module">
+        //importing a named export
+        import { name, age, message } from "./myModule.js";
+        console.log(name, age); // Nick 18
+        console.log(message()); // Nick is 18 years old.
+
+    </script>
+</head>
+
+<body>
+    <h1>Modules</h1>
+    <div>Ελέγξτε τα μηνύματα στην κονσόλα</div>
+</body>
+
+</html>

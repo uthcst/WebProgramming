@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spread Syntax</title>
+    <script>
+        const arr = [6, 8, 2];
+        const max = Math.max(...arr);
+        console.log(max); // 8
+
+        //combining spread operators
+        const arr1 = [2, -3, 5, 4];
+        const arr2 = [9, 2, -7, 2];
+        const max1 = Math.max(...arr1, 56, ...arr2, -9);
+        console.log(max1); // 56
+
+        //spreading a string
+        const str = "string";
+        console.log([...str]); // s,t,r,i,n,g
+
+        //spreading an object
+        const nick = { name: "Nick", age: 22 };
+        //cloning nick to peter
+        const peter = {...nick};
+        peter.name = "peter";
+        console.log(nick, peter); // the original nick is not modified
+        //merging two objects in another object
+        const student = { grade: 9 };
+        const nickFromSpread = {...nick, ...student};
+        console.log(nickFromSpread);
+    </script>
+</head>
+
+<body>
+    <h1>Spread Syntax</h1>
+    <div>Ελέγξτε τα μηνύματα στην κονσόλα</div>
+</body>
+
+</html>

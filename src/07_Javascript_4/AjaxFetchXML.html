@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch XML</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            max-width: 100%;
+        }
+        th,
+        td {
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: lightgray;
+        }
+
+        th {
+            background-color: gray;
+            color: white;
+        }
+    </style>
+    <script>
+        async function getXMLData() {
+            try {
+                const result = await fetch("../../data/albums.xml");
+                //fetch does not reject on HTTP errors (404, 500, ...)
+                if (!result.ok) throw new Error("HTTP status " + result.status);
+                const aText = await result.text();
+                //fetch reads XML data as text
+                //DomParser parser text to XML Document;
+                const parser = new DOMParser();
+                const anXML = parser.parseFromString(aText, "application/xml");
+                //parseFromString does not throw for invalid XML, it returns a parsererror document
+                if (anXML.querySelector("parsererror")) throw new Error("Invalid XML");
+                showXMLData(anXML);
+            } catch (err) {
+                console.error("error:", err);
+            }
+        }
+        function arrayToTable(anArray){
+            //converts anArray of objects to an HTML table
+            if (!anArray?.length) return "";
+            //create the table header
+            const aHeaderHTML = "<tr>" 
+                + Object.keys(anArray[0])
+                    .map(aKey => `<th>${aKey}</th>`).join("") 
+                + "</tr>";
+            //Create a table row for each item
+            const aRowsHTML = anArray.map(
+                anItem => "<tr>" 
+                    + Object.keys(anItem).map( aKey => `<td>${anItem[aKey]}</td>`).join("") 
+                    + "</tr>")
+                    .join("");
+            return "<table>"+aHeaderHTML+aRowsHTML+"</table>";
+        }
+
+        function showXMLData(anXMLDoc) {
+            // Use the tag name to fetch all albums
+            const albumsXML = anXMLDoc.getElementsByTagName("album"); 
+            //define a function to read the value for a specific album property
+            function getXMLNodeTagText(anXML, aTag){
+                return anXML.getElementsByTagName(aTag)[0].childNodes[0].nodeValue;
+            }
+            const albums = [];
+            //create a javascript object for each XML album
+            for (let anAlbumXML of albumsXML) {
+                const album = {};
+                album.id= getXMLNodeTagText(anAlbumXML,"id");
+                album.title= getXMLNodeTagText(anAlbumXML,"title");
+                album.url= getXMLNodeTagText(anAlbumXML,"url");
+                albums.push(album);
+            }
+            //get the html table for the albums array
+            const aTableHTML = arrayToTable(albums);
+            document.getElementById("output").innerHTML = aTableHTML;
+        }
+    </script>
+</head>
+
+<body>
+    <h1>Fetch XML</h1>
+    <button onclick="getXMLData();">Fetch XML Data</button>
+    <div id="output"></div>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regular Expressions</title>
+    <script>
+        const text = "Welcome to www";
+        const n = text.search(/com/i);
+        console.log(n);  // 3 (position of "com" in "Welcome")
+
+        const m = text.match(/e/g);
+        console.log(m);  // ["e", "e"]
+
+        const text1 = "123456789";
+        const result1 = text1.match(/[1-4]/g);
+        console.log(result1);  // ["1", "2", "3", "4"]
+
+        const text2 = "Hellooo  ooo  oo";
+        const result2 = text2.match(/o+/g);
+        console.log(result2);  // ["ooo", "ooo", "oo"]
+
+        const text3 = "123.231";
+        const result3 = text3.match(/[0-9]+/g);
+        console.log(result3);  // ["123", "231"]
+    </script>
+</head>
+
+<body>
+    <h1>Regular Expressions</h1>
+    <div>Ελέγξτε τα μηνύματα στην κονσόλα</div>
+</body>
+
+</html>
